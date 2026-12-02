@@ -84,16 +84,24 @@ function renderMurid(dataMurid: StudentType[]): void {
   if (container instanceof HTMLTableSectionElement) {
     container.innerHTML = projectsHTML.join('');
   }
+
+  // RATA-RATA NILAI
+  const totalNilai = dataMurid.reduce((sumMurid, siswa): number => sumMurid + siswa.score, 0);
+
+  let average: number;
+
+  if (dataMurid.length > 0) {
+    average = totalNilai / dataMurid.length;
+  } else {
+    average = 0;
+  }
+  const hasilNilai = document.getElementById('avScore');
+
+  if (hasilNilai instanceof HTMLSpanElement) {
+    hasilNilai.textContent = average.toFixed(1);
+  }
 }
 renderMurid(murid);
-
-// RATA-RATA NILAI
-const totalNilai = murid.reduce((sumMurid, siswa): number => sumMurid + siswa.score, 0);
-const average = totalNilai / murid.length;
-const hasilNilai = document.getElementById('avScore');
-if (hasilNilai instanceof HTMLSpanElement) {
-  hasilNilai.textContent = average.toFixed(1);
-}
 
 // TOMBOL SEARCH
 const tombolCari = document.getElementById('exampleGhostInput');
